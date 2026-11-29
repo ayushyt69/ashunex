@@ -105,6 +105,6 @@ $("#prevButton").addEventListener("click",()=>{
 $("#submitButton").addEventListener("click",()=>{
   const subject=encodeURIComponent("New ASHUNEX website project enquiry — "+value("businessName"));
   const body=encodeURIComponent(makeBrief());
-  window.location.href="mailto:hello.ashunex@gmail.com?subject="+subject+"&body="+body;
+  window.location.href="mailto:rajrahulrahulraj929@gmail.com?subject="+subject+"&body="+body;
 });
 $("#projectForm").addEventListener("submit",event=>event.preventDefault());
