@@ -3,94 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b14">
-  <meta name="description" content="ASHUNEX builds modern websites and practical business automations with AI-assisted development.">
-  <title>ASHUNEX — Build Smarter. Create Beyond.</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Build a website with ASHUNEX. Choose your website type, design, language and features.">
+  <title>ASHUNEX — Build Your Website</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="ASHUNEX home"><span class="brand-mark">A<span>✳</span></span><span>ASHUNEX</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="navigation" aria-label="Main navigation">
-      <a href="#services">Services</a>
-      <a href="#process">How it works</a>
-      <a href="#about">About</a>
-      <a class="nav-cta" href="#start">Start a project <span>↗</span></a>
-    </nav>
+    <a class="brand" href="#" aria-label="ASHUNEX home">ASHUNEX<span>.</span></a>
+    <span class="header-note">AI-powered digital solutions</span>
   </header>
 
   <main>
-    <section class="hero section-wrap">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> DIGITAL SOLUTIONS, BUILT SMARTER</div>
-        <h1>Turn your idea<br>into <span class="gradient-text">something real.</span></h1>
-        <p class="hero-description">We build modern websites and useful business automations with an AI-assisted approach — focused on what your business actually needs.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#start">Start your project <span>↗</span></a>
-          <a class="button button-quiet" href="#services">Explore services <span>↓</span></a>
-        </div>
-        <div class="hero-note"><span class="note-line"></span> Thoughtful design. Practical technology. Clear outcomes.</div>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">SIMPLE. PURPOSEFUL. BUILT FOR YOU.</span>
+        <h1>Your website,<br><span>built around your needs.</span></h1>
+        <p>Tell us what you want to build. Choose your website type, design and features. We'll take it from there.</p>
+        <button class="primary-button" id="startButton" type="button">Build a Website <span aria-hidden="true">↗</span></button>
       </div>
-      <div class="hero-art" aria-label="Abstract digital interface illustration">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="core-glow"></div>
-        <div class="glass-panel panel-main">
-          <div class="panel-top"><span class="window-dots"><i></i><i></i><i></i></span><span>YOUR NEXT IDEA</span><span class="panel-status">● LIVE CONCEPT</span></div>
-          <div class="panel-content">
-            <div class="mini-label">DIGITAL EXPERIENCE / 001</div>
-            <div class="mock-title">Built around<br><b>your business.</b></div>
-            <div class="mock-lines"><i></i><i></i><i></i></div>
-            <div class="mock-bottom"><span class="mock-pill">DESIGN</span><span class="mock-pill">DEVELOP</span><span class="mock-pill">AUTOMATE</span></div>
+      <div class="hero-foot">Thoughtful design. Practical technology.</div>
+    </section>
+
+    <section class="builder hidden" id="builder" aria-labelledby="builderTitle">
+      <div class="builder-heading">
+        <button class="back-home" id="homeButton" type="button">← Home</button>
+        <span class="eyebrow">YOUR PROJECT</span>
+        <h2 id="builderTitle">Let's define your website.</h2>
+        <p>Choose what you need. You can review everything before sending.</p>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-meta"><span id="stepLabel">Step 1 of 6</span><span id="progressPercent">17%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <form id="projectForm">
+        <section class="step active" data-step="0">
+          <span class="step-kicker">01 — WEBSITE CATEGORY</span>
+          <h3>What kind of website do you need?</h3>
+          <p class="step-help">Choose the option that best describes your project.</p>
+          <div class="option-grid">
+            <label class="choice"><input type="radio" name="category" value="Business / Company"><span>Business / Company</span></label>
+            <label class="choice"><input type="radio" name="category" value="Product Catalogue"><span>Product Catalogue</span></label>
+            <label class="choice"><input type="radio" name="category" value="Event / Organization"><span>Event / Organization</span></label>
+            <label class="choice"><input type="radio" name="category" value="Personal Portfolio"><span>Personal Portfolio</span></label>
+            <label class="choice"><input type="radio" name="category" value="Restaurant / Cafe"><span>Restaurant / Cafe</span></label>
+            <label class="choice"><input type="radio" name="category" value="Service Provider"><span>Service Provider</span></label>
+            <label class="choice"><input type="radio" name="category" value="Educational"><span>Educational</span></label>
+            <label class="choice"><input type="radio" name="category" value="Landing Page"><span>Landing Page</span></label>
+            <label class="choice choice-wide"><input type="radio" name="category" value="Other"><span>Something else</span></label>
           </div>
+        </section>
+
+        <section class="step" data-step="1">
+          <span class="step-kicker">02 — DESIGN PREFERENCE</span>
+          <h3>What should it look like?</h3>
+          <p class="step-help">Pick the visual style closest to what you have in mind.</p>
+          <div class="option-grid">
+            <label class="choice"><input type="radio" name="design" value="Modern"><span>Modern</span></label>
+            <label class="choice"><input type="radio" name="design" value="Minimal"><span>Minimal</span></label>
+            <label class="choice"><input type="radio" name="design" value="Professional"><span>Professional</span></label>
+            <label class="choice"><input type="radio" name="design" value="Premium"><span>Premium</span></label>
+            <label class="choice"><input type="radio" name="design" value="Dark"><span>Dark</span></label>
+            <label class="choice"><input type="radio" name="design" value="Colorful"><span>Colorful</span></label>
+            <label class="choice"><input type="radio" name="design" value="Traditional"><span>Traditional</span></label>
+            <label class="choice"><input type="radio" name="design" value="Not sure — suggest one"><span>Not sure — suggest one</span></label>
+          </div>
+          <label class="field-label" for="colorPreference">Preferred colour (optional)</label>
+          <input class="text-input" id="colorPreference" name="colorPreference" placeholder="e.g. blue and white">
+        </section>
+
+        <section class="step" data-step="2">
+          <span class="step-kicker">03 — LANGUAGE</span>
+          <h3>Which language should the website use?</h3>
+          <p class="step-help">Select one or more languages.</p>
+          <div class="option-grid">
+            <label class="choice"><input type="checkbox" name="language" value="English"><span>English</span></label>
+            <label class="choice"><input type="checkbox" name="language" value="Hindi"><span>Hindi</span></label>
+            <label class="choice"><input type="checkbox" name="language" value="Bengali"><span>Bengali</span></label>
+          </div>
+          <p class="hint">Selecting multiple languages means the website may need a language switcher.</p>
+        </section>
+
+        <section class="step" data-step="3">
+          <span class="step-kicker">04 — WEBSITE FEATURES</span>
+          <h3>What would you like to include?</h3>
+          <p class="step-help">Select all the features you need. We can discuss additional requirements later.</p>
+          <div class="option-grid">
+            <label class="choice"><input type="checkbox" name="feature" value="About and services"><span>About and services</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Product catalogue and categories"><span>Product catalogue</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Image gallery"><span>Image gallery</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Video section"><span>Video section</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="WhatsApp contact"><span>WhatsApp contact</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Direct calling"><span>Direct calling</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Google Maps location"><span>Google Maps location</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Enquiry form"><span>Enquiry form</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Customer reviews and ratings"><span>Reviews and ratings</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="FAQ section"><span>FAQ section</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Announcements and offers"><span>Announcements and offers</span></label>
+            <label class="choice"><input type="checkbox" name="feature" value="Social media links"><span>Social media links</span></label>
+          </div>
+        </section>
+
+        <section class="step" data-step="4">
+          <span class="step-kicker">05 — AUTOMATION</span>
+          <h3>Need any built-in automation?</h3>
+          <p class="step-help">These are optional features that can be developed as part of your new website.</p>
+          <div class="option-grid">
+            <label class="choice"><input type="checkbox" name="automation" value="Google Sheets integration"><span>Google Sheets integration</span></label>
+            <label class="choice"><input type="checkbox" name="automation" value="Form response management"><span>Form response management</span></label>
+            <label class="choice"><input type="checkbox" name="automation" value="Email notifications"><span>Email notifications</span></label>
+            <label class="choice"><input type="checkbox" name="automation" value="Registration management"><span>Registration management</span></label>
+            <label class="choice"><input type="checkbox" name="automation" value="Booking requests"><span>Booking requests</span></label>
+            <label class="choice"><input type="checkbox" name="automation" value="Digital receipt generation"><span>Digital receipt generation</span></label>
+            <label class="choice"><input type="checkbox" name="automation" value="Automated confirmations"><span>Automated confirmations</span></label>
+            <label class="choice"><input type="checkbox" name="automation" value="Admin dashboard"><span>Admin dashboard</span></label>
+            <label class="choice choice-wide"><input type="checkbox" name="automation" value="No automation required"><span>No automation required</span></label>
+          </div>
+        </section>
+
+        <section class="step" data-step="5">
+          <span class="step-kicker">06 — YOUR DETAILS</span>
+          <h3>Tell us about your project.</h3>
+          <p class="step-help">Share the basics so we can understand what you need.</p>
+          <div class="form-fields">
+            <label class="field-label" for="businessName">Business / project name *</label>
+            <input class="text-input" id="businessName" name="businessName" required placeholder="Your business or project name">
+            <label class="field-label" for="contactName">Your name *</label>
+            <input class="text-input" id="contactName" name="contactName" required placeholder="Your full name">
+            <label class="field-label" for="phone">Phone / WhatsApp number *</label>
+            <input class="text-input" id="phone" name="phone" type="tel" required placeholder="Your contact number">
+            <label class="field-label" for="email">Email address (optional)</label>
+            <input class="text-input" id="email" name="email" type="email" placeholder="you@example.com">
+            <label class="field-label" for="description">Briefly describe what you want *</label>
+            <textarea class="text-input" id="description" name="description" rows="4" required placeholder="What does your business do? What should visitors be able to do on your website?"></textarea>
+            <label class="field-label" for="reference">Existing website / reference link (optional)</label>
+            <input class="text-input" id="reference" name="reference" type="url" placeholder="https://">
+          </div>
+          <p class="hint">You can share logos, photos and other files later when we discuss the project.</p>
+        </section>
+
+        <section class="step review-step" data-step="6">
+          <span class="step-kicker">FINAL — REVIEW</span>
+          <h3>Your project brief</h3>
+          <p class="step-help">Check your selections before preparing your enquiry.</p>
+          <div class="review-card" id="reviewContent"></div>
+          <p class="hint">Selecting “Prepare enquiry” opens your email app with this project brief. Nothing is submitted automatically from this website yet.</p>
+        </section>
+
+        <div class="form-error" id="formError" role="alert"></div>
+        <div class="form-navigation">
+          <button class="secondary-button" id="prevButton" type="button" disabled>Back</button>
+          <button class="primary-button" id="nextButton" type="button">Continue <span>→</span></button>
+          <button class="primary-button hidden" id="submitButton" type="button">Prepare enquiry <span>↗</span></button>
         </div>
-        <div class="floating-card card-ai"><span class="float-icon">✳</span><span><b>AI-assisted</b><small>Smarter workflows</small></span></div>
-        <div class="floating-card card-web"><span class="float-icon">⌘</span><span><b>Web experiences</b><small>Made for your goals</small></span></div>
-        <div class="art-caption">IDEA <span>→</span> DIGITAL</div>
-      </div>
-    </section>
-
-    <section class="trust-strip section-wrap">
-      <span>WHAT WE FOCUS ON</span><div><b>Websites</b><i></i><b>Automation</b><i></i><b>Digital experiences</b></div>
-    </section>
-
-    <section class="section section-wrap" id="services">
-      <div class="section-heading"><div><div class="eyebrow">WHAT WE DO</div><h2>Digital tools that<br><span class="muted-heading">move you forward.</span></h2></div><p>From your first online presence to smoother everyday operations, we turn requirements into practical digital solutions.</p></div>
-      <div class="service-grid">
-        <article class="service-card service-featured"><div class="service-icon">⌘</div><div class="card-index">01 / BUILD</div><h3>Website development</h3><p>Responsive, purpose-built websites for businesses, creators, organizations and growing ideas.</p><a href="#start" class="text-link">Build your website <span>↗</span></a><div class="card-decoration"></div></article>
-        <article class="service-card"><div class="service-icon">⤢</div><div class="card-index">02 / CONNECT</div><h3>Business automation</h3><p>Connect forms, spreadsheets, notifications and everyday workflows to reduce repetitive work.</p><a href="#start" class="text-link">Simplify a workflow <span>↗</span></a></article>
-        <article class="service-card"><div class="service-icon">✳</div><div class="card-index">03 / CREATE</div><h3>AI-assisted solutions</h3><p>Use AI thoughtfully in the development process to move from a clear brief to a useful result.</p><a href="#process" class="text-link">See our approach <span>↗</span></a></article>
-      </div>
-    </section>
-
-    <section class="process-section" id="process"><div class="section-wrap">
-      <div class="section-heading"><div><div class="eyebrow">A CLEARER WAY TO START</div><h2>Your requirements.<br><span class="muted-heading">A focused process.</span></h2></div><p>No long technical brief needed. Tell us what you are trying to build, and we will organize the requirements before development begins.</p></div>
-      <div class="process-grid">
-        <div class="process-step"><span>01</span><div class="step-symbol">▦</div><h3>Choose</h3><p>Select a website type, visual direction, language and the features you need.</p></div>
-        <div class="process-step"><span>02</span><div class="step-symbol">⌁</div><h3>Describe</h3><p>Share your business details, content and any special requirements.</p></div>
-        <div class="process-step"><span>03</span><div class="step-symbol">✳</div><h3>Review</h3><p>We review your brief, confirm what is feasible and clarify the scope.</p></div>
-        <div class="process-step"><span>04</span><div class="step-symbol">↗</div><h3>Build</h3><p>Development begins with a clear plan and an agreed set of deliverables.</p></div>
-      </div>
-    </div></section>
-
-    <section class="about-section section-wrap" id="about">
-      <div class="about-mark">A<span>✳</span></div>
-      <div><div class="eyebrow">ABOUT ASHUNEX</div><h2>Technology should<br><span class="muted-heading">make things simpler.</span></h2><p>ASHUNEX is an independent digital solutions initiative focused on practical website development and business automation. We combine clear requirements, thoughtful design and AI-assisted development to create solutions that are useful beyond launch day.</p></div>
-    </section>
-
-    <section class="cta-section section-wrap" id="start">
-      <div class="cta-glow"></div><div class="eyebrow">HAVE SOMETHING IN MIND?</div><h2>Let's make your<br><span class="gradient-text">next idea happen.</span></h2><p>Tell us what you want to build. We'll help shape it into a clear project brief.</p>
-      <a class="button button-primary" href="mailto:hello.ashunex@gmail.com?subject=Project%20enquiry">Discuss a project <span>↗</span></a>
-      <small>Project enquiry form coming soon.</small>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer section-wrap"><a class="brand" href="#"><span class="brand-mark">A<span>✳</span></span><span>ASHUNEX</span></a><span>Build Smarter. Create Beyond.</span><span>© <span id="year"></span> ASHUNEX. All rights reserved.</span></footer>
+  <footer class="site-footer"><span class="brand">ASHUNEX<span>.</span></span><span>© <span id="year"></span> ASHUNEX</span></footer>
   <script src="script.js"></script>
 </body>
 </html>
