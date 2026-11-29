@@ -86,3 +86,12 @@
   }
 }
 
+
+/* Compatibility override: index.html contains an important flat button background. */
+.primary-button {
+  background: linear-gradient(110deg, #2864dc 0%, #426fe8 42%, #745be8 72%, #2864dc 100%) !important;
+  background-size: 200% 100% !important;
+}
+.primary-button:hover {
+  background-position: 100% 50% !important;
+}
