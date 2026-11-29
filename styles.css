@@ -95,3 +95,21 @@
 .primary-button:hover {
   background-position: 100% 50% !important;
 }
+
+
+/* Mobile layout correction: prevent hero spacing and footer overlap */
+@media (max-width: 560px) {
+  .hero {
+    min-height: auto;
+    justify-content: flex-start;
+    padding: 112px 0 56px;
+  }
+  .hero-content {
+    width: 100%;
+  }
+  .hero-foot {
+    position: static;
+    margin-top: 34px;
+    line-height: 1.5;
+  }
+}
