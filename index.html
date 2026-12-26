@@ -162,7 +162,7 @@ function renderStep(){
  $("nextBtn").textContent=current===6?"Prepare enquiry ↗":"Continue ↗";$("error").textContent="";
  const root=$("stepContent");root.innerHTML="";
  if(s.type==="single"||s.type==="multi"){
-  root.innerHTML=\`<div class="question">\${s.label}</div><div class="options">\${s.options.map((o,i)=>\`<button class="option \${selected(s.key,o,s.type)?"selected":""}" data-value="\${esc(o)}">\${o}</button>\`).join("")}</div>\${s.hint?\`<p class="hint">\${s.hint}</p>\`:""}\`;
+  root.innerHTML=`<div class="question">${s.label}</div><div class="options">${s.options.map((o,i)=>`<button class="option ${selected(s.key,o,s.type)?"selected":""}" data-value="${esc(o)}">${o}</button>`).join("")}</div>${s.hint?`<p class="hint">${s.hint}</p>`:""}`;
   root.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{
    const val=btn.dataset.value;
    if(s.type==="single"){data[s.key]=val;renderStep();}
@@ -173,26 +173,26 @@ function renderStep(){
    }
   }));
  }else if(s.type==="design"){
-  root.innerHTML=\`<div class="question">Choose a design preference</div><div class="options">\${["Modern","Minimal","Professional","Premium","Dark","Colorful","Traditional","Not sure — suggest one"].map(o=>\`<button class="option \${data.design===o?"selected":""}" data-value="\${esc(o)}">\${o}</button>\`).join("")}</div><div class="field" style="margin-top:28px"><label>Preferred colour (optional)</label><input id="colour" placeholder="e.g. blue and white" value="\${esc(data.colour)}"></div>\`;
+  root.innerHTML=`<div class="question">Choose a design preference</div><div class="options">${["Modern","Minimal","Professional","Premium","Dark","Colorful","Traditional","Not sure — suggest one"].map(o=>`<button class="option ${data.design===o?"selected":""}" data-value="${esc(o)}">${o}</button>`).join("")}</div><div class="field" style="margin-top:28px"><label>Preferred colour (optional)</label><input id="colour" placeholder="e.g. blue and white" value="${esc(data.colour)}"></div>`;
   root.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{data.design=b.dataset.value;renderStep();}));
   $("colour").addEventListener("input",e=>data.colour=e.target.value);
  }else if(s.type==="details"){
-  root.innerHTML=\`
-  \${field("Business / project name *","project","e.g. Your business name")}
-  \${field("Your name *","name","Your full name")}
-  \${field("Phone / WhatsApp number *","phone","Your contact number")}
-  \${field("Email address (optional)","email","Your email address")}
-  <div class="field"><label>Briefly describe what you want *</label><textarea id="description" placeholder="Describe your website idea...">\${esc(data.description)}</textarea></div>
-  \${field("Existing website / reference link (optional)","reference","https://...")}
-  <p class="hint">You can share logos, photos and other files later when we discuss the project.</p>\`;
+  root.innerHTML=`
+  ${field("Business / project name *","project","e.g. Your business name")}
+  ${field("Your name *","name","Your full name")}
+  ${field("Phone / WhatsApp number *","phone","Your contact number")}
+  ${field("Email address (optional)","email","Your email address")}
+  <div class="field"><label>Briefly describe what you want *</label><textarea id="description" placeholder="Describe your website idea...">${esc(data.description)}</textarea></div>
+  ${field("Existing website / reference link (optional)","reference","https://...")}
+  <p class="hint">You can share logos, photos and other files later when we discuss the project.</p>`;
   ["project","name","phone","email","description","reference"].forEach(k=>$(k).addEventListener("input",e=>data[k]=e.target.value));
  }else if(s.type==="review"){
   const rows=[["Category",data.category],["Design",data.design],["Preferred colour",data.colour],["Languages",data.languages.join(", ")],["Features",data.features.join(", ")],["Automation",data.automation.join(", ")],["Project",data.project],["Your name",data.name],["Phone",data.phone],["Email",data.email],["Description",data.description],["Reference",data.reference]];
-  root.innerHTML=\`<div class="review-list">\${rows.map(([a,b])=>\`<div class="review-row"><b>\${a}</b><span>\${esc(b||"Not specified")}</span></div>\`).join("")}</div><p class="hint">Selecting “Prepare enquiry” opens your email app with this project brief. Nothing is submitted automatically from this website yet.</p>\`;
+  root.innerHTML=`<div class="review-list">${rows.map(([a,b])=>`<div class="review-row"><b>${a}</b><span>${esc(b||"Not specified")}</span></div>`).join("")}</div><p class="hint">Selecting “Prepare enquiry” opens your email app with this project brief. Nothing is submitted automatically from this website yet.</p>`;
  }
 }
 function selected(key,value,type){return type==="single"?data[key]===value:data[key].includes(value);}
-function field(label,key,placeholder){return \`<div class="field"><label>\${label}</label><input id="\${key}" placeholder="\${placeholder}" value="\${esc(data[key])}"></div>\`;}
+function field(label,key,placeholder){return `<div class="field"><label>${label}</label><input id="${key}" placeholder="${placeholder}" value="${esc(data[key])}"></div>`;}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function validate(){
  if(current===0&&!data.category)return "Choose a website category to continue.";
