@@ -1,173 +1,213 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="Build a website with ASHUNEX. Choose your website type, design, language and features.">
-  <title>ASHUNEX — Build Your Website</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>html{color-scheme:light}body{margin:0;background:#fff!important;color:#172033!important;font-family:Arial,sans-serif}.hidden{display:none!important}.site-header,.site-footer{max-width:1080px;width:calc(100% - 40px);margin:auto;display:flex;align-items:center;justify-content:space-between}.site-header{height:70px;border-bottom:1px solid #e6e9ef}.site-footer{min-height:65px;border-top:1px solid #e6e9ef}.hero{max-width:1080px;width:calc(100% - 40px);min-height:75vh;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative}.hero-content{max-width:650px}.hero h1{font-size:clamp(42px,8vw,76px);line-height:1.08;letter-spacing:-2px}.hero p{max-width:520px;line-height:1.7;color:#697386}.primary-button{background:#2864dc!important;color:#fff!important;border:0;border-radius:7px;padding:14px 20px;font-size:14px;font-weight:700}.builder{max-width:760px;width:calc(100% - 36px);margin:0 auto;padding:40px 0 70px}.option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice span{display:flex;align-items:center;min-height:48px;padding:10px 13px;border:1px solid #e1e5ec;border-radius:7px;background:#fff;color:#354052;font-size:13px}.choice input{position:absolute;opacity:0}.choice input:checked+span{border-color:#2864dc;background:#f2f6ff;color:#194cae}.step{display:none}.step.active{display:block}@media(max-width:560px){.hero h1{font-size:46px}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
-  <link rel="stylesheet" href="styles.css?v=8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHUNEX — Digital Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2efe7;--ink:#171916;--lime:#d5ff43;--muted:#77796f;--line:#c9c9bd;--orange:#f16c43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:700 25px "Space Grotesk";letter-spacing:-1.7px}
+.brand span{color:var(--orange)}
+.topnote,.mono{font:11px "DM Mono",monospace;letter-spacing:1px;text-transform:uppercase}
+.topnote{color:var(--muted)}
+.hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.12fr .88fr;padding:5vh 5vw 4vh;position:relative;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.dot{width:9px;height:9px;background:var(--orange);border-radius:50%}
+.hero h1{font:600 clamp(64px,9.2vw,145px)/.86 "Space Grotesk";letter-spacing:-.095em;margin:7vh 0 4vh;max-width:850px}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero-bottom{display:flex;align-items:end;gap:30px}
+.hero-desc{max-width:340px;font-size:14px;line-height:1.8;color:#65675e}
+.primary{border:0;background:var(--ink);color:white;padding:18px 24px;display:inline-flex;align-items:center;gap:30px;font:12px "DM Mono";text-transform:uppercase;letter-spacing:.8px;transition:.3s}
+.primary:hover{background:var(--orange);transform:translateY(-4px)}
+.primary span{font-size:20px}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:480px}
+.art-grid{width:min(90%,520px);aspect-ratio:1;background:var(--lime);position:relative;overflow:hidden;transform:rotate(5deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.hero-art:hover .art-grid{transform:rotate(0deg) scale(.98)}
+.art-grid:before,.art-grid:after{content:"";position:absolute;border:1px solid rgba(23,25,22,.22);border-radius:50%;width:78%;aspect-ratio:1;left:11%;top:11%}
+.art-grid:after{width:52%;left:24%;top:24%}
+.art-core{position:absolute;width:42%;aspect-ratio:1;border-radius:50%;background:var(--ink);left:29%;top:29%;display:grid;place-items:center;color:var(--lime);font:700 clamp(35px,6vw,80px) "Space Grotesk";animation:float 5s ease-in-out infinite}
+.art-cross{position:absolute;background:var(--ink)}
+.art-cross.one{width:1px;height:100%;left:50%}
+.art-cross.two{height:1px;width:100%;top:50%}
+.art-label{position:absolute;background:var(--paper);padding:12px 15px;font:10px "DM Mono";letter-spacing:1px;z-index:2}
+.art-label.a{top:9%;left:-3%}
+.art-label.b{bottom:10%;right:-4%}
+.art-star{position:absolute;font-size:54px;right:12%;top:12%;animation:spin 15s linear infinite}
+.art-number{position:absolute;bottom:3%;left:5%;font:11px "DM Mono";writing-mode:vertical-rl;transform:rotate(180deg)}
+.side-note{position:absolute;right:2vw;top:50%;writing-mode:vertical-rl;font:10px "DM Mono";color:var(--muted);letter-spacing:2px}
+.ticker{background:var(--ink);color:var(--lime);overflow:hidden;padding:15px 0;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:marquee 24s linear infinite}
+.ticker span{font:12px "DM Mono";letter-spacing:2px;margin:0 28px}
+.ticker b{color:var(--orange);font-size:18px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-16px) rotate(-8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.builder{display:none;min-height:calc(100vh - 76px);padding:0 5vw 40px}
+.builder.active{display:block;animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.build-head{display:flex;justify-content:space-between;align-items:center;padding:25px 0 20px;border-bottom:1px solid var(--line)}
+.build-head .mono{color:var(--muted)}
+.progress-track{height:4px;background:#d8d7cc;margin:0}
+.progress-fill{height:100%;width:0;background:var(--orange);transition:width .4s}
+.stage{min-height:calc(100vh - 190px);display:grid;grid-template-columns:.75fr 1.25fr;gap:5vw;padding:6vh 0 3vh}
+.stage-left{display:flex;flex-direction:column;justify-content:space-between}
+.step-no{font:clamp(70px,11vw,150px)/.8 "Space Grotesk";letter-spacing:-.1em;color:var(--orange)}
+.stage-kicker{margin-top:30px;color:var(--muted)}
+.stage-left h2{font:600 clamp(38px,5vw,72px)/.98 "Space Grotesk";letter-spacing:-.07em;margin:22px 0;max-width:500px}
+.stage-left p{max-width:330px;font-size:13px;line-height:1.8;color:var(--muted)}
+.stage-right{display:flex;flex-direction:column;justify-content:center}
+.question{font:600 18px "Space Grotesk";margin-bottom:22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{background:transparent;border:1px solid var(--line);padding:18px;min-height:67px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:.2s;font-size:13px;font-weight:600}
+.option:after{content:"↗";font:16px "DM Mono";color:#999}
+.option:hover{border-color:var(--ink);transform:translateY(-2px)}
+.option.selected{background:var(--lime);border-color:var(--ink)}
+.option.selected:after{content:"✓";color:var(--ink)}
+.hint{font-size:11px;line-height:1.7;color:var(--muted);margin-top:18px}
+.field{margin:0 0 18px}
+.field label{display:block;font:11px "DM Mono";text-transform:uppercase;margin-bottom:9px}
+.field input,.field textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:13px 0;outline:none;border-radius:0;font-size:15px;color:var(--ink)}
+.field input:focus,.field textarea:focus{border-color:var(--orange)}
+.field textarea{min-height:90px;resize:vertical}
+.nav{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+.back{border:0;background:transparent;padding:12px 0;font:11px "DM Mono";text-transform:uppercase;color:var(--muted)}
+.next{border:0;background:var(--ink);color:white;padding:16px 25px;font:11px "DM Mono";text-transform:uppercase;letter-spacing:1px;transition:.25s}
+.next:hover{background:var(--orange)}
+.review-list{border-top:1px solid var(--line)}
+.review-row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}
+.review-row b{font:11px "DM Mono";text-transform:uppercase;color:var(--muted)}
+.review-row span{line-height:1.7;overflow-wrap:anywhere}
+.error{color:#c33;font-size:11px;margin-top:12px}
+.footer{padding:22px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font:10px "DM Mono";letter-spacing:.5px}
+@media(max-width:760px){
+.topbar{height:64px;padding:0 6vw}.topnote{font-size:9px}
+.hero{grid-template-columns:1fr;padding:5vh 6vw;min-height:auto}
+.hero h1{font-size:clamp(65px,17vw,110px);margin:7vh 0 4vh}
+.hero-bottom{align-items:start;flex-direction:column}
+.hero-art{min-height:340px;margin:30px 0}.art-grid{width:78%}.side-note{display:none}
+.builder{padding:0 6vw 30px}.stage{grid-template-columns:1fr;gap:25px;padding:4vh 0}
+.stage-left{min-height:190px}.step-no{font-size:80px}.stage-left h2{font-size:43px;margin:12px 0}
+.stage-left p{margin:0}.options{grid-template-columns:1fr}.option{min-height:58px;padding:14px}
+.review-row{grid-template-columns:100px 1fr}.footer{padding:20px 6vw;font-size:9px}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="ASHUNEX home">ASHUNEX<span>.</span></a>
-    <span class="header-note">AI-powered digital solutions</span>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="eyebrow">SIMPLE. PURPOSEFUL. BUILT FOR YOU.</span>
-        <h1>Your website,<br><span>built around your needs.</span></h1>
-        <p>Tell us what you want to build. Choose your website type, design and features. We'll take it from there.</p>
-        <button class="primary-button" id="startButton" type="button">Build a Website <span aria-hidden="true">↗</span></button>
-      </div>
-      <div class="hero-foot">Thoughtful design. Practical technology.</div>
-    </section>
-
-    <section class="builder hidden" id="builder" aria-labelledby="builderTitle">
-      <div class="builder-heading">
-        <button class="back-home" id="homeButton" type="button">← Home</button>
-        <span class="eyebrow">YOUR PROJECT</span>
-        <h2 id="builderTitle">Let's define your website.</h2>
-        <p>Choose what you need. You can review everything before sending.</p>
-      </div>
-
-      <div class="progress-area">
-        <div class="progress-meta"><span id="stepLabel">Step 1 of 6</span><span id="progressPercent">17%</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-
-      <form id="projectForm">
-        <section class="step active" data-step="0">
-          <span class="step-kicker">01 — WEBSITE CATEGORY</span>
-          <h3>What kind of website do you need?</h3>
-          <p class="step-help">Choose the option that best describes your project.</p>
-          <div class="option-grid">
-            <label class="choice"><input type="radio" name="category" value="Business / Company"><span>Business / Company</span></label>
-            <label class="choice"><input type="radio" name="category" value="Product Catalogue"><span>Product Catalogue</span></label>
-            <label class="choice"><input type="radio" name="category" value="Event / Organization"><span>Event / Organization</span></label>
-            <label class="choice"><input type="radio" name="category" value="Personal Portfolio"><span>Personal Portfolio</span></label>
-            <label class="choice"><input type="radio" name="category" value="Restaurant / Cafe"><span>Restaurant / Cafe</span></label>
-            <label class="choice"><input type="radio" name="category" value="Service Provider"><span>Service Provider</span></label>
-            <label class="choice"><input type="radio" name="category" value="Educational"><span>Educational</span></label>
-            <label class="choice"><input type="radio" name="category" value="Landing Page"><span>Landing Page</span></label>
-            <label class="choice choice-wide"><input type="radio" name="category" value="Other"><span>Something else</span></label>
-          </div>
-        </section>
-
-        <section class="step" data-step="1">
-          <span class="step-kicker">02 — DESIGN PREFERENCE</span>
-          <h3>What should it look like?</h3>
-          <p class="step-help">Pick the visual style closest to what you have in mind.</p>
-          <div class="option-grid">
-            <label class="choice"><input type="radio" name="design" value="Modern"><span>Modern</span></label>
-            <label class="choice"><input type="radio" name="design" value="Minimal"><span>Minimal</span></label>
-            <label class="choice"><input type="radio" name="design" value="Professional"><span>Professional</span></label>
-            <label class="choice"><input type="radio" name="design" value="Premium"><span>Premium</span></label>
-            <label class="choice"><input type="radio" name="design" value="Dark"><span>Dark</span></label>
-            <label class="choice"><input type="radio" name="design" value="Colorful"><span>Colorful</span></label>
-            <label class="choice"><input type="radio" name="design" value="Traditional"><span>Traditional</span></label>
-            <label class="choice"><input type="radio" name="design" value="Not sure — suggest one"><span>Not sure — suggest one</span></label>
-          </div>
-          <label class="field-label" for="colorPreference">Preferred colour (optional)</label>
-          <input class="text-input" id="colorPreference" name="colorPreference" placeholder="e.g. blue and white">
-        </section>
-
-        <section class="step" data-step="2">
-          <span class="step-kicker">03 — LANGUAGE</span>
-          <h3>Which language should the website use?</h3>
-          <p class="step-help">Select one or more languages.</p>
-          <div class="option-grid">
-            <label class="choice"><input type="checkbox" name="language" value="English"><span>English</span></label>
-            <label class="choice"><input type="checkbox" name="language" value="Hindi"><span>Hindi</span></label>
-            <label class="choice"><input type="checkbox" name="language" value="Bengali"><span>Bengali</span></label>
-          </div>
-          <p class="hint">Selecting multiple languages means the website may need a language switcher.</p>
-        </section>
-
-        <section class="step" data-step="3">
-          <span class="step-kicker">04 — WEBSITE FEATURES</span>
-          <h3>What would you like to include?</h3>
-          <p class="step-help">Select all the features you need. We can discuss additional requirements later.</p>
-          <div class="option-grid">
-            <label class="choice"><input type="checkbox" name="feature" value="About and services"><span>About and services</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Product catalogue and categories"><span>Product catalogue</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Image gallery"><span>Image gallery</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Video section"><span>Video section</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="WhatsApp contact"><span>WhatsApp contact</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Direct calling"><span>Direct calling</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Google Maps location"><span>Google Maps location</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Enquiry form"><span>Enquiry form</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Customer reviews and ratings"><span>Reviews and ratings</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="FAQ section"><span>FAQ section</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Announcements and offers"><span>Announcements and offers</span></label>
-            <label class="choice"><input type="checkbox" name="feature" value="Social media links"><span>Social media links</span></label>
-          </div>
-        </section>
-
-        <section class="step" data-step="4">
-          <span class="step-kicker">05 — AUTOMATION</span>
-          <h3>Need any built-in automation?</h3>
-          <p class="step-help">These are optional features that can be developed as part of your new website.</p>
-          <div class="option-grid">
-            <label class="choice"><input type="checkbox" name="automation" value="Google Sheets integration"><span>Google Sheets integration</span></label>
-            <label class="choice"><input type="checkbox" name="automation" value="Form response management"><span>Form response management</span></label>
-            <label class="choice"><input type="checkbox" name="automation" value="Email notifications"><span>Email notifications</span></label>
-            <label class="choice"><input type="checkbox" name="automation" value="Registration management"><span>Registration management</span></label>
-            <label class="choice"><input type="checkbox" name="automation" value="Booking requests"><span>Booking requests</span></label>
-            <label class="choice"><input type="checkbox" name="automation" value="Digital receipt generation"><span>Digital receipt generation</span></label>
-            <label class="choice"><input type="checkbox" name="automation" value="Automated confirmations"><span>Automated confirmations</span></label>
-            <label class="choice"><input type="checkbox" name="automation" value="Admin dashboard"><span>Admin dashboard</span></label>
-            <label class="choice choice-wide"><input type="checkbox" name="automation" value="No automation required"><span>No automation required</span></label>
-          </div>
-        </section>
-
-        <section class="step" data-step="5">
-          <span class="step-kicker">06 — YOUR DETAILS</span>
-          <h3>Tell us about your project.</h3>
-          <p class="step-help">Share the basics so we can understand what you need.</p>
-          <div class="form-fields">
-            <label class="field-label" for="businessName">Business / project name *</label>
-            <input class="text-input" id="businessName" name="businessName" required placeholder="Your business or project name">
-            <label class="field-label" for="contactName">Your name *</label>
-            <input class="text-input" id="contactName" name="contactName" required placeholder="Your full name">
-            <label class="field-label" for="phone">Phone / WhatsApp number *</label>
-            <input class="text-input" id="phone" name="phone" type="tel" required placeholder="Your contact number">
-            <label class="field-label" for="email">Email address (optional)</label>
-            <input class="text-input" id="email" name="email" type="email" placeholder="you@example.com">
-            <label class="field-label" for="description">Briefly describe what you want *</label>
-            <textarea class="text-input" id="description" name="description" rows="4" required placeholder="What does your business do? What should visitors be able to do on your website?"></textarea>
-            <label class="field-label" for="reference">Existing website / reference link (optional)</label>
-            <input class="text-input" id="reference" name="reference" type="url" placeholder="https://">
-          </div>
-          <p class="hint">You can share logos, photos and other files later when we discuss the project.</p>
-        </section>
-
-        <section class="step review-step" data-step="6">
-          <span class="step-kicker">FINAL — REVIEW</span>
-          <h3>Your project brief</h3>
-          <p class="step-help">Check your selections before preparing your enquiry.</p>
-          <div class="review-card" id="reviewContent"></div>
-          <p class="hint">Selecting “Prepare enquiry” opens your email app with this project brief. Nothing is submitted automatically from this website yet.</p>
-        </section>
-
-        <div class="form-error" id="formError" role="alert"></div>
-        <div class="form-navigation">
-          <button class="secondary-button" id="prevButton" type="button" disabled>Back</button>
-          <button class="primary-button" id="nextButton" type="button">Continue <span>→</span></button>
-          <button class="primary-button hidden" id="submitButton" type="button">Prepare enquiry <span>↗</span></button>
-        </div>
-      </form>
-    </section>
-  </main>
-
-  <footer class="site-footer"><span class="brand">ASHUNEX<span>.</span></span><span>© <span id="year"></span> ASHUNEX</span></footer>
-  <script src="script.js?v=4"></script>
+<header class="topbar"><div class="brand">ASHUNEX<span>.</span></div><div class="topnote">AI-powered digital solutions</div></header>
+<main id="home">
+<section class="hero">
+<div class="hero-left">
+<div class="eyebrow mono"><i class="dot"></i> SIMPLE. PURPOSEFUL. BUILT FOR YOU.</div>
+<h1>Your website,<br>built around<br><span class="outline">your needs.</span></h1>
+<div class="hero-bottom"><p class="hero-desc">Tell us what you want to build. Choose your website type, design and features. We'll take it from there.</p><button class="primary" onclick="startBuilder()">Build a Website <span>↗</span></button></div>
+</div>
+<div class="hero-art"><div class="art-grid">
+<div class="art-cross one"></div><div class="art-cross two"></div><div class="art-core">A.</div>
+<div class="art-label a">IDEAS → DIGITAL</div><div class="art-label b">DESIGNED TO WORK.</div>
+<div class="art-star">✳</div><div class="art-number">EST. DIGITAL STUDIO / 001</div>
+</div></div>
+<div class="side-note">THOUGHTFUL DESIGN — PRACTICAL TECHNOLOGY</div>
+</section>
+<div class="ticker"><div class="ticker-inner">
+<span>IDEA</span><b>✳</b><span>DESIGN</span><b>✳</b><span>DEVELOPMENT</span><b>✳</b><span>YOUR NEXT WEBSITE</span><b>✳</b>
+<span>IDEA</span><b>✳</b><span>DESIGN</span><b>✳</b><span>DEVELOPMENT</span><b>✳</b><span>YOUR NEXT WEBSITE</span><b>✳</b>
+</div></div>
+</main>
+<section class="builder" id="builder">
+<div class="build-head">
+<div><div class="brand">ASHUNEX<span>.</span></div><div class="mono" style="margin-top:7px;color:var(--muted)">PROJECT BRIEF / NEW WEBSITE</div></div>
+<div class="mono" id="stepCount">01 — 07</div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+<div class="stage">
+<div class="stage-left"><div>
+<div class="step-no" id="stepNo">01</div><div class="stage-kicker mono" id="stepKicker">FIRST, THE BIG PICTURE</div>
+<h2 id="stepTitle">What are we building?</h2>
+<p id="stepDescription">Let's define your website. Choose what you need. You can review everything before sending.</p>
+</div><div class="mono" style="color:var(--muted)">ASHUNEX / PROJECT INTAKE</div></div>
+<div class="stage-right"><div id="stepContent"></div><div class="error" id="error"></div></div>
+</div>
+<div class="nav"><button class="back" id="backBtn" onclick="previousStep()">← Back</button><button class="next" id="nextBtn" onclick="nextStep()">Continue ↗</button></div>
+</section>
+<footer class="footer"><span>ASHUNEX. / DIGITAL SOLUTIONS</span><span>Thoughtful design. Practical technology.</span></footer>
+<script>
+const steps = [
+ {title:"What are we building?",kicker:"01 / THE FOUNDATION",desc:"Start with the kind of website you have in mind.",type:"single",label:"Choose a website category",key:"category",options:["Business / Company","Product Catalogue","Event / Organization","Personal Portfolio","Restaurant / Cafe","Service Provider","Educational","Landing Page","Something else"]},
+ {title:"Set the visual direction.",kicker:"02 / THE AESTHETIC",desc:"Choose a design direction. You can also tell us your preferred colour.",type:"design"},
+ {title:"Who is it for?",kicker:"03 / LANGUAGE",desc:"Choose the languages your visitors should be able to use.",type:"multi",label:"Select website languages",key:"languages",options:["English","Hindi","Bengali"],hint:"Selecting multiple languages means the website may need a language switcher."},
+ {title:"What should it do?",kicker:"04 / THE EXPERIENCE",desc:"Choose the features that make your website useful.",type:"multi",label:"Select website features",key:"features",options:["About and services","Product catalogue and categories","Image gallery","Video section","WhatsApp contact","Direct calling","Google Maps location","Enquiry form","Customer reviews and ratings","FAQ section","Announcements and offers","Social media links"],hint:"Select all the features you need. We can discuss additional requirements later."},
+ {title:"Make it work smarter.",kicker:"05 / AUTOMATION",desc:"Optional functionality that can make your website more capable.",type:"multi",label:"Choose automation requirements",key:"automation",options:["Google Sheets integration","Form response management","Email notifications","Registration management","Booking requests","Digital receipt generation","Automated confirmations","Admin dashboard","No automation required"],hint:"These are optional features that can be developed as part of your new website."},
+ {title:"Tell us about your project.",kicker:"06 / THE DETAILS",desc:"A few details help us understand what you want to build.",type:"details"},
+ {title:"Everything in one place.",kicker:"07 / FINAL REVIEW",desc:"Check your project brief before preparing your enquiry.",type:"review"}
+];
+const data={category:"",design:"",colour:"",languages:[],features:[],automation:[],project:"",name:"",phone:"",email:"",description:"",reference:""};
+let current=0;
+const $=id=>document.getElementById(id);
+function startBuilder(){$("home").style.display="none";$("builder").classList.add("active");current=0;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
+function renderStep(){
+ const s=steps[current];
+ $("stepNo").textContent=String(current+1).padStart(2,"0");
+ $("stepCount").textContent=String(current+1).padStart(2,"0")+" — 07";
+ $("stepKicker").textContent=s.kicker;$("stepTitle").textContent=s.title;$("stepDescription").textContent=s.desc;
+ $("progress").style.width=((current+1)/7*100)+"%";$("backBtn").style.visibility=current===0?"hidden":"visible";
+ $("nextBtn").textContent=current===6?"Prepare enquiry ↗":"Continue ↗";$("error").textContent="";
+ const root=$("stepContent");root.innerHTML="";
+ if(s.type==="single"||s.type==="multi"){
+  root.innerHTML=\`<div class="question">\${s.label}</div><div class="options">\${s.options.map((o,i)=>\`<button class="option \${selected(s.key,o,s.type)?"selected":""}" data-value="\${esc(o)}">\${o}</button>\`).join("")}</div>\${s.hint?\`<p class="hint">\${s.hint}</p>\`:""}\`;
+  root.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{
+   const val=btn.dataset.value;
+   if(s.type==="single"){data[s.key]=val;renderStep();}
+   else{
+    if(s.key==="automation"&&val==="No automation required"){data.automation=["No automation required"];}
+    else{data[s.key]=data[s.key].filter(x=>x!=="No automation required");data[s.key].includes(val)?data[s.key]=data[s.key].filter(x=>x!==val):data[s.key].push(val);}
+    renderStep();
+   }
+  }));
+ }else if(s.type==="design"){
+  root.innerHTML=\`<div class="question">Choose a design preference</div><div class="options">\${["Modern","Minimal","Professional","Premium","Dark","Colorful","Traditional","Not sure — suggest one"].map(o=>\`<button class="option \${data.design===o?"selected":""}" data-value="\${esc(o)}">\${o}</button>\`).join("")}</div><div class="field" style="margin-top:28px"><label>Preferred colour (optional)</label><input id="colour" placeholder="e.g. blue and white" value="\${esc(data.colour)}"></div>\`;
+  root.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{data.design=b.dataset.value;renderStep();}));
+  $("colour").addEventListener("input",e=>data.colour=e.target.value);
+ }else if(s.type==="details"){
+  root.innerHTML=\`
+  \${field("Business / project name *","project","e.g. Your business name")}
+  \${field("Your name *","name","Your full name")}
+  \${field("Phone / WhatsApp number *","phone","Your contact number")}
+  \${field("Email address (optional)","email","Your email address")}
+  <div class="field"><label>Briefly describe what you want *</label><textarea id="description" placeholder="Describe your website idea...">\${esc(data.description)}</textarea></div>
+  \${field("Existing website / reference link (optional)","reference","https://...")}
+  <p class="hint">You can share logos, photos and other files later when we discuss the project.</p>\`;
+  ["project","name","phone","email","description","reference"].forEach(k=>$(k).addEventListener("input",e=>data[k]=e.target.value));
+ }else if(s.type==="review"){
+  const rows=[["Category",data.category],["Design",data.design],["Preferred colour",data.colour],["Languages",data.languages.join(", ")],["Features",data.features.join(", ")],["Automation",data.automation.join(", ")],["Project",data.project],["Your name",data.name],["Phone",data.phone],["Email",data.email],["Description",data.description],["Reference",data.reference]];
+  root.innerHTML=\`<div class="review-list">\${rows.map(([a,b])=>\`<div class="review-row"><b>\${a}</b><span>\${esc(b||"Not specified")}</span></div>\`).join("")}</div><p class="hint">Selecting “Prepare enquiry” opens your email app with this project brief. Nothing is submitted automatically from this website yet.</p>\`;
+ }
+}
+function selected(key,value,type){return type==="single"?data[key]===value:data[key].includes(value);}
+function field(label,key,placeholder){return \`<div class="field"><label>\${label}</label><input id="\${key}" placeholder="\${placeholder}" value="\${esc(data[key])}"></div>\`;}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function validate(){
+ if(current===0&&!data.category)return "Choose a website category to continue.";
+ if(current===1&&!data.design)return "Choose a design preference to continue.";
+ if(current===2&&!data.languages.length)return "Select at least one language.";
+ if(current===5&&(!data.project.trim()||!data.name.trim()||!data.phone.trim()||!data.description.trim()))return "Please complete all required fields.";
+ return "";
+}
+function nextStep(){if(current===6){prepareEmail();return;}const error=validate();if(error){$("error").textContent=error;return;}current++;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
+function previousStep(){if(current===0)return;current--;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
+function prepareEmail(){
+ const body=["NEW WEBSITE PROJECT ENQUIRY","","Website category: "+data.category,"Design preference: "+data.design,"Preferred colour: "+(data.colour||"Not specified"),"Languages: "+data.languages.join(", "),"Features: "+data.features.join(", "),"Automation: "+data.automation.join(", "),"","Business / project name: "+data.project,"Your name: "+data.name,"Phone / WhatsApp: "+data.phone,"Email: "+(data.email||"Not provided"),"Project description: "+data.description,"Reference: "+(data.reference||"Not provided")].join("\n");
+ const url="mailto:rajrahulrahulraj929@gmail.com?subject="+encodeURIComponent("New Website Project — "+data.project)+"&body="+encodeURIComponent(body);
+ window.location.href=url;
+}
+</script>
 </body>
 </html>
