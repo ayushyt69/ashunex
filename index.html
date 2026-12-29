@@ -87,6 +87,32 @@ button{cursor:pointer}
 .review-row b{font:11px "DM Mono";text-transform:uppercase;color:var(--muted)}
 .review-row span{line-height:1.7;overflow-wrap:anywhere}
 .error{color:#c33;font-size:11px;margin-top:12px}
+
+/* Order review receipt */
+.order-review{max-width:680px;margin:0 auto}
+.order-receipt{background:#fff;border:1px solid var(--line);box-shadow:8px 8px 0 rgba(23,25,22,.06)}
+.receipt-head{padding:25px 28px;background:var(--lime);display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.receipt-brand{font:700 28px "Space Grotesk";letter-spacing:-1.8px}
+.receipt-brand span{color:var(--orange)}
+.receipt-label{font:10px "DM Mono";letter-spacing:1px;text-transform:uppercase;margin-top:5px}
+.receipt-meta{text-align:right;font:10px "DM Mono";line-height:1.8}
+.receipt-body{padding:25px 28px}
+.receipt-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.receipt-title h3{font:600 27px "Space Grotesk";letter-spacing:-1.3px}
+.receipt-title span{font:10px "DM Mono";color:var(--muted)}
+.receipt-section{margin:0 0 22px}
+.receipt-section h4{font:10px "DM Mono";letter-spacing:1px;color:var(--orange);margin:0 0 10px;text-transform:uppercase}
+.receipt-row{display:grid;grid-template-columns:135px 1fr;gap:15px;padding:9px 0;border-bottom:1px solid #ecece5;font-size:12px;line-height:1.65}
+.receipt-row b{font:10px "DM Mono";color:var(--muted);text-transform:uppercase}
+.receipt-row span{overflow-wrap:anywhere;white-space:pre-wrap}
+.receipt-note{background:#f4f3ed;padding:14px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.receipt-foot{padding:15px 28px;border-top:1px solid var(--line);font:10px "DM Mono";color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.send-instructions{margin-top:25px;padding:22px;border:1px solid var(--line);background:#fff}
+.send-instructions h3{font:600 21px "Space Grotesk";margin:0 0 10px}
+.send-instructions p{font-size:12px;line-height:1.8;color:var(--muted)}
+.send-instructions .next{margin-top:15px}
+@media(max-width:600px){.receipt-head,.receipt-body{padding:20px}.receipt-title h3{font-size:23px}.receipt-row{grid-template-columns:105px 1fr}.receipt-foot{padding:14px 20px;flex-direction:column}.receipt-meta{font-size:9px}}
+
 .footer{padding:22px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font:10px "DM Mono";letter-spacing:.5px}
 @media(max-width:760px){
 .topbar{height:64px;padding:0 6vw}.topnote{font-size:9px}
@@ -187,8 +213,36 @@ function renderStep(){
   <p class="hint">You can share logos, photos and other files later when we discuss the project.</p>`;
   ["project","name","phone","email","description","reference"].forEach(k=>$(k).addEventListener("input",e=>data[k]=e.target.value));
  }else if(s.type==="review"){
-  const rows=[["Category",data.category],["Design",data.design],["Preferred colour",data.colour],["Languages",data.languages.join(", ")],["Features",data.features.join(", ")],["Automation",data.automation.join(", ")],["Project",data.project],["Your name",data.name],["Phone",data.phone],["Email",data.email],["Description",data.description],["Reference",data.reference]];
-  root.innerHTML=`<div class="review-list">${rows.map(([a,b])=>`<div class="review-row"><b>${a}</b><span>${esc(b||"Not specified")}</span></div>`).join("")}</div><p class="hint">Selecting “Prepare enquiry” opens your email app with this project brief. Nothing is submitted automatically from this website yet.</p>`;
+  const orderId="ASN-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+String(Date.now()).slice(-4);
+  const date=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+  const row=(label,value)=>`<div class="receipt-row"><b>${label}</b><span>${esc(value||"Not specified")}</span></div>`;
+  root.innerHTML=`<div class="order-review">
+   <div class="order-receipt" id="orderReceipt">
+    <div class="receipt-head"><div><div class="receipt-brand">ASHUNEX<span>.</span></div><div class="receipt-label">Digital solutions / Order receipt</div></div><div class="receipt-meta">ORDER ID<br>${orderId}<br><br>DATE<br>${date}</div></div>
+    <div class="receipt-body">
+     <div class="receipt-title"><h3>Order Receipt</h3><span>NEW WEBSITE REQUEST</span></div>
+     <div class="receipt-section"><h4>01 / Customer details</h4>
+      ${row("Project",data.project)}${row("Customer",data.name)}${row("Phone",data.phone)}${row("Email",data.email)}
+     </div>
+     <div class="receipt-section"><h4>02 / Website direction</h4>
+      ${row("Category",data.category)}${row("Design",data.design)}${row("Colour",data.colour)}${row("Languages",data.languages.join(", "))}
+     </div>
+     <div class="receipt-section"><h4>03 / Requested features</h4>
+      ${row("Features",data.features.join(", "))}${row("Automation",data.automation.join(", "))}
+     </div>
+     <div class="receipt-section"><h4>04 / Project requirements</h4>
+      <div class="receipt-note">${esc(data.description||"Not specified")}</div>
+      ${row("Reference website",data.reference)}
+     </div>
+    </div>
+    <div class="receipt-foot"><span>ASHUNEX / PROJECT INTAKE</span><span>THANK YOU FOR YOUR ENQUIRY</span></div>
+   </div>
+   <div class="send-instructions" id="sendInstructions" style="display:none">
+    <h3>Receipt downloaded successfully.</h3>
+    <p>To complete your order, open Gmail, attach the downloaded <strong>ASHUNEX-Order-Receipt.png</strong> file, and send the email. The email subject is already prepared; the message body will be empty.</p>
+    <button class="next" onclick="openOrderGmail()">Open Gmail ↗</button>
+   </div>
+  </div>`;
  }
 }
 function selected(key,value,type){return type==="single"?data[key]===value:data[key].includes(value);}
@@ -201,12 +255,29 @@ function validate(){
  if(current===5&&(!data.project.trim()||!data.name.trim()||!data.phone.trim()||!data.description.trim()))return "Please complete all required fields.";
  return "";
 }
-function nextStep(){if(current===6){prepareEmail();return;}const error=validate();if(error){$("error").textContent=error;return;}current++;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
+function nextStep(){if(current===6){downloadOrderReceipt();return;}const error=validate();if(error){$("error").textContent=error;return;}current++;renderStep();window.scrollTo({top:0,behavior:"smooth");}
 function previousStep(){if(current===0)return;current--;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
-function prepareEmail(){
- const body=["NEW WEBSITE PROJECT ENQUIRY","","Website category: "+data.category,"Design preference: "+data.design,"Preferred colour: "+(data.colour||"Not specified"),"Languages: "+data.languages.join(", "),"Features: "+data.features.join(", "),"Automation: "+data.automation.join(", "),"","Business / project name: "+data.project,"Your name: "+data.name,"Phone / WhatsApp: "+data.phone,"Email: "+(data.email||"Not provided"),"Project description: "+data.description,"Reference: "+(data.reference||"Not provided")].join("\n");
- const url="mailto:rajrahulrahulraj929@gmail.com?subject="+encodeURIComponent("New Website Project — "+data.project)+"&body="+encodeURIComponent(body);
- window.location.href=url;
+async function downloadOrderReceipt(){
+ const button=$("nextBtn");
+ button.disabled=true;button.textContent="Preparing receipt...";
+ try{
+  if(typeof html2canvas==="undefined")throw new Error("Receipt generator did not load. Please check your internet connection and try again.");
+  const canvas=await html2canvas($("orderReceipt"),{scale:2,backgroundColor:"#ffffff",useCORS:true});
+  const link=document.createElement("a");
+  link.download="ASHUNEX-Order-Receipt.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+  $("sendInstructions").style.display="block";
+  button.style.display="none";
+  $("sendInstructions").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(error){
+  $("error").textContent=error.message||"Could not generate the receipt. Please try again.";
+  button.disabled=false;button.textContent="Send Order ↗";
+ }
+}
+function openOrderGmail(){
+ const url="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("rajrahulrahulraj929@gmail.com")+"&su="+encodeURIComponent("New Order - ASHUNEX");
+ window.open(url,"_blank");
 }
 </script>
 </body>
