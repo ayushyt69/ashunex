@@ -258,23 +258,37 @@ function validate(){
 function nextStep(){if(current===6){downloadOrderReceipt();return;}const error=validate();if(error){$("error").textContent=error;return;}current++;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
 function previousStep(){if(current===0)return;current--;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
 async function downloadOrderReceipt(){
- const button=$("nextBtn");
- button.disabled=true;button.textContent="Preparing receipt...";
- try{
-  if(typeof html2canvas==="undefined")throw new Error("Receipt generator did not load. Please check your internet connection and try again.");
-  const canvas=await html2canvas($("orderReceipt"),{scale:2,backgroundColor:"#ffffff",useCORS:true});
-  const link=document.createElement("a");
-  link.download="ASHUNEX-Order-Receipt.png";
-  link.href=canvas.toDataURL("image/png");
-  link.click();
-  $("sendInstructions").style.display="block";
-  button.style.display="none";
-  $("sendInstructions").scrollIntoView({behavior:"smooth",block:"start"});
- }catch(error){
-  $("error").textContent=error.message||"Could not generate the receipt. Please try again.";
-  button.disabled=false;button.textContent="Send Order ↗";
+  const button=$("nextBtn");
+  button.disabled=true;button.textContent="Preparing receipt...";
+  try{
+   if(typeof html2canvas==="undefined")throw new Error("Receipt generator did not load. Please check your internet connection and try again.");
+   const canvas=await html2canvas($("orderReceipt"),{scale:2,backgroundColor:"#ffffff",useCORS:true});
+   const blob=await new Promise((resolve,reject)=>canvas.toBlob(file=>file?resolve(file):reject(new Error("Could not create the receipt image.")),"image/png"));
+   const receiptFile=new File([blob],"ASHUNEX-Order-Receipt.png",{type:"image/png"});
+   let shared=false;
+   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[receiptFile]})){
+    try{
+     await navigator.share({files:[receiptFile],title:"ASHUNEX Order Receipt"});
+     shared=true;
+    }catch(shareError){
+     if(shareError.name!=="AbortError")console.warn("File sharing was unavailable; using download fallback.",shareError);
+    }
+   }
+   if(!shared){
+    const link=document.createElement("a");
+    link.download="ASHUNEX-Order-Receipt.png";
+    link.href=URL.createObjectURL(blob);
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+   }
+   $("sendInstructions").style.display="block";
+   button.style.display="none";
+   $("sendInstructions").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+   $("error").textContent=error.message||"Could not generate the receipt. Please try again.";
+   button.disabled=false;button.textContent="Send Order ↗";
+  }
  }
-}
 function openOrderGmail(){
  const url="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("rajrahulrahulraj929@gmail.com")+"&su="+encodeURIComponent("New Order - ASHUNEX");
  window.open(url,"_blank");
