@@ -255,7 +255,7 @@ function validate(){
  if(current===5&&(!data.project.trim()||!data.name.trim()||!data.phone.trim()||!data.description.trim()))return "Please complete all required fields.";
  return "";
 }
-function nextStep(){if(current===6){downloadOrderReceipt();return;}const error=validate();if(error){$("error").textContent=error;return;}current++;renderStep();window.scrollTo({top:0,behavior:"smooth");}
+function nextStep(){if(current===6){downloadOrderReceipt();return;}const error=validate();if(error){$("error").textContent=error;return;}current++;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
 function previousStep(){if(current===0)return;current--;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
 async function downloadOrderReceipt(){
  const button=$("nextBtn");
