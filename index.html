@@ -239,14 +239,13 @@ function renderStep(){
     <div class="receipt-foot"><span>ASHUNEX / PROJECT INTAKE</span><span>THANK YOU FOR YOUR ENQUIRY</span></div>
    </div>
    <div class="send-instructions" id="sendInstructions" style="display:none">
-    <h3>Almost there — attach your order receipt</h3>
-    <p>Your JPG receipt has been downloaded and Gmail has been opened with the recipient and subject already filled in.</p>
-    <ol class="receipt-send-steps">
-     <li>In the Gmail compose window, tap the <strong>paperclip / Attach files</strong> icon.</li>
-     <li>Open <strong>Downloads</strong> and select <strong>ASHUNEX-Order-Receipt.jpg</strong>.</li>
-     <li>Wait for the JPG to attach, then tap <strong>Send</strong>.</li>
-    </ol>
-    <p class="hint">Please make sure the receipt is attached before sending the email.</p>
+    <h3>Your order receipt is ready!</h3>
+    <p><strong>Step 1:</strong> The receipt has been downloaded to your device as <strong>ASHUNEX-Order-Receipt.jpg</strong>.</p>
+    <p><strong>Step 2:</strong> Tap the button below to open the Gmail app. The recipient and subject will already be filled in.</p>
+    <p><strong>Step 3:</strong> In Gmail, tap the paperclip icon, choose <strong>Attach file</strong>, open <strong>Downloads</strong>, and select <strong>ASHUNEX-Order-Receipt.jpg</strong>.</p>
+    <p><strong>Step 4:</strong> Once the receipt is attached, tap <strong>Send</strong>.</p>
+    <button class="next" type="button" onclick="openOrderGmail()">Open Gmail ↗</button>
+    <p class="hint">Do not send the email until the order receipt is attached.</p>
    </div>
   </div>`;
  }
@@ -266,7 +265,6 @@ function previousStep(){if(current===0)return;current--;renderStep();window.scro
 async function downloadOrderReceipt(){
   const button=$("nextBtn");
   button.disabled=true;button.textContent="Preparing receipt...";
-  let gmailWindow=window.open("about:blank","_blank");
   try{
    if(typeof html2canvas==="undefined")throw new Error("Receipt generator did not load. Please check your internet connection and try again.");
    const canvas=await html2canvas($("orderReceipt"),{scale:2,backgroundColor:"#ffffff",useCORS:true});
@@ -276,17 +274,19 @@ async function downloadOrderReceipt(){
    link.href=URL.createObjectURL(blob);
    link.click();
    setTimeout(()=>URL.revokeObjectURL(link.href),5000);
-   const url="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("rajrahulrahulraj929@gmail.com")+"&su="+encodeURIComponent("New Order - ASHUNEX");
-   if(gmailWindow&&!gmailWindow.closed){gmailWindow.location.href=url;}
-   else{window.open(url,"_blank");}
    $("sendInstructions").style.display="block";
    button.style.display="none";
    $("sendInstructions").scrollIntoView({behavior:"smooth",block:"start"});
   }catch(error){
-   if(gmailWindow&&!gmailWindow.closed)gmailWindow.close();
    $("error").textContent=error.message||"Could not generate the receipt. Please try again.";
    button.disabled=false;button.textContent="Send Order ↗";
   }
+}
+function openOrderGmail(){
+ const recipient="rajrahulrahulraj929@gmail.com";
+ const subject="New Order - ASHUNEX";
+ const intent="intent://compose?to="+encodeURIComponent(recipient)+"&subject="+encodeURIComponent(subject)+"#Intent;scheme=mailto;package=com.google.android.gm;end";
+ window.location.href=intent;
 }
 </script>
 </body>
